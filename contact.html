@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact – Safa Handicrafts | Get in Touch</title>
+  <meta name="description" content="Contact Safa Handicrafts for inquiries about our luxury wooden resin incense burners, custom orders, and wholesale partnerships.">
+  <style>
+    /* ------------------------------
+       Design Tokens (Safa Theme)
+    ------------------------------ */
+    :root {
+      /* Enhanced Luxury Palette */
+      --color-primary: #2A1A17; /* Deep espresso brown */
+      --color-primary-600: #1F110E;
+      --color-secondary: #C9A96E; /* Antique gold */
+      --color-secondary-light: #E8D9B5;
+      --color-accent: #0B5351; /* Deep emerald teal */
+      --color-accent-2: #8C2F3D; /* Rich burgundy */
+      --color-accent-3: #3D2B1F; /* Dark chocolate */
+      --color-bg: #F8F5F0; /* Soft parchment */
+      --color-surface: #FFFFFF;
+      --color-text: #1A1818;
+      --color-muted: #8A7E6F;
+      --color-border: rgba(201, 169, 110, 0.3);
+      --shadow-1: 0 8px 32px rgba(0,0,0,0.08);
+      --shadow-2: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-3: 0 4px 20px rgba(201, 169, 110, 0.2);
+      --radius-lg: 24px;
+      --radius-sm: 12px;
+
+      /* Typography */
+      --font-head: "Playfair Display", ui-serif, Georgia, serif;
+      --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+      /* Sizing */
+      --container: 1280px;
+      --space-1: .375rem;
+      --space-2: .75rem;
+      --space-3: 1rem;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --space-6: 3rem;
+      --space-7: 4rem;
+    }
+
+    /* Base Reset */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--color-text); background:var(--color-bg);
+      font:400 16px/1.65 var(--font-body);
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--container); margin-inline:auto; padding:0 var(--space-4)}
+
+    /* Textures */
+    .texture-marble{
+      background-image:
+        radial-gradient(1200px 400px at -10% -20%, rgba(201, 169, 110,.15), transparent 60%),
+        radial-gradient(900px 300px at 110% -10%, rgba(11, 83, 81,.12), transparent 60%),
+        radial-gradient(1200px 500px at 50% 120%, rgba(140, 47, 61,.10), transparent 60%),
+        linear-gradient(180deg, #fefcf8, #f5f1e8);
+    }
+
+    /* Header */
+    header{
+      position: sticky; top:0; z-index: 10; backdrop-filter: saturate(180%) blur(12px);
+      background: rgba(248,245,240,.85); border-bottom:1px solid var(--color-border);
+      transition: all 0.3s ease;
+    }
+    .scrolled {
+      background: rgba(248,245,240,.95);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) 0}
+    .logo{display:flex; align-items:center; gap:.75rem; font-family:var(--font-head); font-weight:700; letter-spacing:.5px; font-size: 1.25rem;}
+    .logo-badge{
+      width:42px; height:42px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--color-secondary), #b38f2a 60%),
+                  radial-gradient(circle at 70% 70%, #7f6120 10%, transparent 40%);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.25), 0 4px 12px rgba(201, 169, 110, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-badge::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      top: 8px;
+      left: 10px;
+    }
+    nav ul{list-style:none; display:flex; gap:1.75rem; padding:0; margin:0; align-items: center;}
+    nav a{font-weight:500; position: relative; padding: 0.5rem 0;}
+    nav a:not(.btn)::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--color-secondary);
+      transition: width 0.3s ease;
+    }
+    nav a:not(.btn):hover::after {
+      width: 100%;
+    }
+    .btn{display:inline-block; padding:.85rem 1.5rem; border-radius:999px; font-weight:600; transition: all 0.3s ease; position: relative; overflow: hidden;}
+    .btn-primary{ 
+      color:#1d120f; 
+      background: linear-gradient(135deg, var(--color-secondary), #c39a2b); 
+      box-shadow: 0 6px 18px rgba(201, 169, 110, 0.35);
+      z-index: 1;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #d4b45f, #b8942a);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+    .btn-outline{ 
+      color: var(--color-primary); 
+      border:1px solid var(--color-secondary); 
+      background: transparent;
+    }
+    .btn-large {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4); }
+
+    /* Page Hero */
+    .page-hero{ 
+      position:relative; 
+      overflow:hidden; 
+      padding: var(--space-7) 0;
+      display: flex;
+      align-items: center;
+      min-height: 40vh;
+      text-align: center;
+    }
+    .page-hero h1{ 
+      font-family:var(--font-head); 
+      font-size: clamp(2.5rem, 4vw, 3.8rem); 
+      margin:0 0 var(--space-3);
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-hero p{ 
+      max-width: 60ch; 
+      margin: 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--color-muted);
+    }
+
+    /* Contact Layout */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      padding: var(--space-6) 0;
+    }
+
+    /* Contact Form */
+    .contact-form-container {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .form-title {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      margin-bottom: var(--space-4);
+      color: var(--color-primary);
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .form-label {
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+    .form-input, .form-textarea {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: var(--color-bg);
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+    }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-submit {
+      margin-top: var(--space-3);
+      align-self: flex-start;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .info-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .info-title {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      margin-bottom: var(--space-4);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .info-title::before {
+      content: '';
+      width: 3px;
+      height: 24px;
+      background: var(--color-secondary);
+      border-radius: 2px;
+    }
+    .info-content {
+      line-height: 1.7;
+      color: var(--color-muted);
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(201,169,110,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-secondary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-text {
+      flex: 1;
+    }
+    .contact-label {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--color-primary);
+    }
+    .contact-value {
+      color: var(--color-muted);
+    }
+    .contact-value a {
+      transition: color 0.3s ease;
+    }
+    .contact-value a:hover {
+      color: var(--color-secondary);
+    }
+
+    /* Social Links */
+    .social-section {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-1);
+      text-align: center;
+    }
+    .social-title {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      margin-bottom: var(--space-4);
+      color: var(--color-primary);
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      transition: transform 0.3s ease;
+    }
+    .social-link:hover {
+      transform: translateY(-5px);
+    }
+    .social-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-secondary), #c39a2b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      font-size: 1.5rem;
+      box-shadow: 0 6px 18px rgba(201, 169, 110, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #d4b45f, #b8942a);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .social-icon svg {
+      position: relative;
+      z-index: 1;
+    }
+    .social-icon:hover::before {
+      opacity: 1;
+    }
+    .social-name {
+      font-weight: 500;
+      color: var(--color-primary);
+      font-size: 0.9rem;
+    }
+
+    /* Map Section */
+    .map-section {
+      grid-column: 1 / -1;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-1);
+      margin-top: var(--space-5);
+    }
+    .map-placeholder {
+      height: 300px;
+      background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(11,83,81,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-muted);
+      font-size: 1.1rem;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      grid-column: 1 / -1;
+      margin-top: var(--space-6);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      margin: 0 0 var(--space-5);
+      text-align: center;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--color-secondary);
+      border-radius: 2px;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+    .faq-item {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-1);
+    }
+    .faq-question {
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      color: var(--color-primary);
+    }
+    .faq-answer {
+      color: var(--color-muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer{ 
+      background: #0f0b08; 
+      color:#e9e4da; 
+      padding: var(--space-7) 0 var(--space-5); 
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(600px 300px at 20% 10%, rgba(201,169,110,0.05) 0%, transparent 60%),
+        radial-gradient(500px 300px at 80% 90%, rgba(11,83,81,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .foot-grid{ 
+      display:grid; 
+      gap:3rem; 
+      grid-template-columns: 1.5fr 1fr 1fr;
+      position: relative;
+      z-index: 1;
+    }
+    .foot-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .foot-links a {
+      transition: color 0.3s ease;
+    }
+    .foot-links a:hover {
+      color: var(--color-secondary);
+    }
+    .copy{ opacity:.7; font-size:.9rem; margin-top: var(--space-5); }
+    .footer-social {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .footer-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .footer-social-icon:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Utility */
+    .muted{ color: var(--color-muted) }
+    .center{ text-align:center }
+    .stack{ display:flex; gap:.75rem; flex-wrap:wrap }
+    .round{ border-radius: var(--radius-lg) }
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .mt-4 { margin-top: var(--space-4); }
+    .mb-5 { margin-bottom: var(--space-5); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+      .social-links {
+        gap: var(--space-3);
+      }
+      .social-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-2);
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="texture-marble">
+  <!-- Header / Nav -->
+  <header id="header">
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"></div>
+        <span>Safa Handicrafts</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html" style="color: var(--color-secondary);">Contact</a></li>
+          <li><a class="btn btn-primary" href="shop.html">Shop Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero container">
+    <div>
+      <h1>Get in Touch</h1>
+      <p>We'd love to hear from you. Reach out for custom orders, wholesale inquiries, or any questions about our luxury resin burners.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="container">
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <div class="contact-form-container">
+        <h2 class="form-title">Send us a Message</h2>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-input" placeholder="Your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <select id="subject" class="form-input" required>
+              <option value="">Select an option</option>
+              <option value="general">General Inquiry</option>
+              <option value="custom">Custom Order</option>
+              <option value="wholesale">Wholesale Partnership</option>
+              <option value="support">Customer Support</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-textarea" placeholder="Tell us about your inquiry..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary form-submit">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="contact-info">
+        <div class="info-card">
+          <h2 class="info-title">Contact Information</h2>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div class="contact-text">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                  <a href="mailto:hello@Safahandicrafts.com">hello@Safahandicrafts.com</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-text">
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">
+                  <a href="tel:+11234567890">+91 8829-837955</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-text">
+                <div class="contact-label">Studio Address</div>
+                <div class="contact-value">
+                  Safa Handicrafts<br>
+                  Pune , Mahrashtra 411048<br>
+                  India
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">🕒</div>
+              <div class="contact-text">
+                <div class="contact-label">Business Hours</div>
+                <div class="contact-value">
+                  Monday - Friday: 9:00 AM - 6:00 PM<br>
+                  Saturday: 10:00 AM - 4:00 PM<br>
+                  Sunday: Closed
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-section">
+          <h3 class="social-title">Follow Our Journey</h3>
+          <div class="social-links">
+            <a href="https://www.instagram.com/abbas.mama_?igsh=MTQ4OXZyZjhxd2l1bg==" class="social-link" aria-label="Instagram">
+              <div class="social-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </div>
+              <span class="social-name">Instagram</span>
+            </a>
+            
+            <a href="#" class="social-link" aria-label="Pinterest">
+              <div class="social-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                </svg>
+              </div>
+              <span class="social-name">Pinterest</span>
+            </a>
+            
+            <a href="#" class="social-link" aria-label="Facebook">
+              <div class="social-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </div>
+              <span class="social-name">Facebook</span>
+            </a>
+            
+            <a href="#" class="social-link" aria-label="YouTube">
+              <div class="social-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                </svg>
+              </div>
+              <span class="social-name">YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Section -->
+      <div class="map-section">
+        <div class="map-placeholder">
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📍</div>
+            <div>Interactive Map Would Display Here</div>
+            <div class="muted" style="margin-top: 0.5rem;">Pune, Mahrashtra</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-question">How long does custom order take?</div>
+            <div class="faq-answer">Custom orders typically take 3-4 weeks for completion, including design consultation, crafting, and quality inspection.</div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">Do you offer international shipping?</div>
+            <div class="faq-answer">Yes, we ship worldwide. Shipping times vary by location but typically range from 5-15 business days.</div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">What is your return policy?</div>
+            <div class="faq-answer">We offer 30-day returns for unused items in original condition. Custom orders are final sale.</div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">Can I visit your studio?</div>
+            <div class="faq-answer">Yes, by appointment only. Please contact us to schedule a studio visit and see our artisans at work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="logo" style="margin-bottom:.8rem">
+            <div class="logo-badge" aria-hidden="true"></div>
+            <span>Safa Handicrafts</span>
+          </div>
+          <p>Luxury handmade wooden & resin incense burners. Crafted for serenity, designed for modern interiors.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/abbas.mama_?igsh=MTQ4OXZyZjhxd2l1bg==" class="footer-social-icon" aria-label="Instagram">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Pinterest">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer-social-icon" aria-label="Facebook">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p><strong>Quick Links</strong></p>
+          <div class="foot-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="shop.html">Shop</a>
+            <a href="blog.html">Journal</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p><strong>Support</strong></p>
+          <div class="foot-links">
+            <a href="#">Care Guide</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Wholesale Inquiries</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <p class="copy text-center">© <span id="year"></span> Safa Handicrafts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      // In a real application, you would send this data to a server
+      // For now, we'll just show a success message
+      const submitBtn = contactForm.querySelector('.form-submit');
+      const originalText = submitBtn.textContent;
+      
+      submitBtn.textContent = 'Message Sent!';
+      submitBtn.style.background = 'var(--color-accent)';
+      
+      setTimeout(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.style.background = '';
+        contactForm.reset();
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

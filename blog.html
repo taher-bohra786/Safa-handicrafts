@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Journal – Safa Handicrafts | Art, Craft & Inspiration</title>
+  <meta name="description" content="Discover the art of resin crafting, learn to use bakhoor burners, and find home décor inspiration with Safa Handicrafts' luxury journal.">
+  <style>
+    /* ------------------------------
+       Design Tokens (Safa Theme)
+    ------------------------------ */
+    :root {
+      /* Enhanced Luxury Palette */
+      --color-primary: #2A1A17; /* Deep espresso brown */
+      --color-primary-600: #1F110E;
+      --color-secondary: #C9A96E; /* Antique gold */
+      --color-secondary-light: #E8D9B5;
+      --color-accent: #0B5351; /* Deep emerald teal */
+      --color-accent-2: #8C2F3D; /* Rich burgundy */
+      --color-accent-3: #3D2B1F; /* Dark chocolate */
+      --color-bg: #F8F5F0; /* Soft parchment */
+      --color-surface: #FFFFFF;
+      --color-text: #1A1818;
+      --color-muted: #8A7E6F;
+      --color-border: rgba(201, 169, 110, 0.3);
+      --shadow-1: 0 8px 32px rgba(0,0,0,0.08);
+      --shadow-2: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-3: 0 4px 20px rgba(201, 169, 110, 0.2);
+      --radius-lg: 24px;
+      --radius-sm: 12px;
+
+      /* Typography */
+      --font-head: "Playfair Display", ui-serif, Georgia, serif;
+      --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+      /* Sizing */
+      --container: 1280px;
+      --space-1: .375rem;
+      --space-2: .75rem;
+      --space-3: 1rem;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --space-6: 3rem;
+      --space-7: 4rem;
+    }
+
+    /* Base Reset */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--color-text); background:var(--color-bg);
+      font:400 16px/1.65 var(--font-body);
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--container); margin-inline:auto; padding:0 var(--space-4)}
+
+    /* Textures */
+    .texture-marble{
+      background-image:
+        radial-gradient(1200px 400px at -10% -20%, rgba(201, 169, 110,.15), transparent 60%),
+        radial-gradient(900px 300px at 110% -10%, rgba(11, 83, 81,.12), transparent 60%),
+        radial-gradient(1200px 500px at 50% 120%, rgba(140, 47, 61,.10), transparent 60%),
+        linear-gradient(180deg, #fefcf8, #f5f1e8);
+    }
+
+    /* Header */
+    header{
+      position: sticky; top:0; z-index: 10; backdrop-filter: saturate(180%) blur(12px);
+      background: rgba(248,245,240,.85); border-bottom:1px solid var(--color-border);
+      transition: all 0.3s ease;
+    }
+    .scrolled {
+      background: rgba(248,245,240,.95);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) 0}
+    .logo{display:flex; align-items:center; gap:.75rem; font-family:var(--font-head); font-weight:700; letter-spacing:.5px; font-size: 1.25rem;}
+    .logo-badge{
+      width:42px; height:42px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--color-secondary), #b38f2a 60%),
+                  radial-gradient(circle at 70% 70%, #7f6120 10%, transparent 40%);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.25), 0 4px 12px rgba(201, 169, 110, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-badge::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      top: 8px;
+      left: 10px;
+    }
+    nav ul{list-style:none; display:flex; gap:1.75rem; padding:0; margin:0; align-items: center;}
+    nav a{font-weight:500; position: relative; padding: 0.5rem 0;}
+    nav a:not(.btn)::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--color-secondary);
+      transition: width 0.3s ease;
+    }
+    nav a:not(.btn):hover::after {
+      width: 100%;
+    }
+    .btn{display:inline-block; padding:.85rem 1.5rem; border-radius:999px; font-weight:600; transition: all 0.3s ease; position: relative; overflow: hidden;}
+    .btn-primary{ 
+      color:#1d120f; 
+      background: linear-gradient(135deg, var(--color-secondary), #c39a2b); 
+      box-shadow: 0 6px 18px rgba(201, 169, 110, 0.35);
+      z-index: 1;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #d4b45f, #b8942a);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+    .btn-outline{ 
+      color: var(--color-primary); 
+      border:1px solid var(--color-secondary); 
+      background: transparent;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4); }
+
+    /* Page Hero */
+    .page-hero{ 
+      position:relative; 
+      overflow:hidden; 
+      padding: var(--space-7) 0;
+      display: flex;
+      align-items: center;
+      min-height: 50vh;
+      text-align: center;
+    }
+    .page-hero h1{ 
+      font-family:var(--font-head); 
+      font-size: clamp(2.5rem, 4vw, 3.8rem); 
+      margin:0 0 var(--space-3);
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-hero p{ 
+      max-width: 60ch; 
+      margin: 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--color-muted);
+    }
+
+    /* Blog Layout */
+    .blog-container {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: var(--space-6);
+      padding: var(--space-6) 0;
+    }
+
+    /* Featured Article */
+    .featured-article {
+      grid-column: 1 / -1;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-2);
+      margin-bottom: var(--space-6);
+    }
+    .featured-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .featured-image {
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .featured-article:hover .featured-image img {
+      transform: scale(1.05);
+    }
+    .featured-text {
+      padding: var(--space-6);
+    }
+    .article-meta {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+    .article-tag {
+      background: rgba(201,169,110,0.1);
+      color: var(--color-secondary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .featured-text h2 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      margin-bottom: var(--space-3);
+      line-height: 1.3;
+    }
+    .featured-text p {
+      line-height: 1.7;
+      margin-bottom: var(--space-4);
+      color: var(--color-muted);
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .article-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-1);
+      transition: all 0.4s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-2);
+    }
+    .article-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .article-card:hover .article-image img {
+      transform: scale(1.05);
+    }
+    .article-body {
+      padding: var(--space-4);
+    }
+    .article-body h3 {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      margin-bottom: var(--space-3);
+      line-height: 1.4;
+    }
+    .article-body p {
+      line-height: 1.6;
+      color: var(--color-muted);
+      margin-bottom: var(--space-3);
+    }
+    .read-more {
+      color: var(--color-secondary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s ease;
+    }
+    .read-more:hover {
+      gap: 0.75rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 120px;
+      height: fit-content;
+    }
+    .sidebar-widget {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-1);
+      margin-bottom: var(--space-5);
+    }
+    .widget-title {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .categories-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .categories-list li {
+      margin-bottom: var(--space-3);
+    }
+    .categories-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color 0.3s ease;
+    }
+    .categories-list a:hover {
+      color: var(--color-secondary);
+    }
+    .category-count {
+      background: rgba(201,169,110,0.1);
+      color: var(--color-secondary);
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .popular-posts {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .popular-post {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+    }
+    .popular-image {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .popular-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .popular-content h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.4;
+    }
+    .popular-date {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    /* Newsletter */
+    .newsletter-widget {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent-3));
+      color: white;
+      text-align: center;
+    }
+    .newsletter-widget .widget-title {
+      color: var(--color-secondary-light);
+      border-bottom-color: rgba(255,255,255,0.2);
+    }
+    .newsletter-widget p {
+      margin-bottom: var(--space-4);
+      opacity: 0.9;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .newsletter-input {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-family: var(--font-body);
+    }
+    .newsletter-input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Footer */
+    footer{ 
+      background: #0f0b08; 
+      color:#e9e4da; 
+      padding: var(--space-7) 0 var(--space-5); 
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(600px 300px at 20% 10%, rgba(201,169,110,0.05) 0%, transparent 60%),
+        radial-gradient(500px 300px at 80% 90%, rgba(11,83,81,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .foot-grid{ 
+      display:grid; 
+      gap:3rem; 
+      grid-template-columns: 1.5fr 1fr 1fr;
+      position: relative;
+      z-index: 1;
+    }
+    .foot-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .foot-links a {
+      transition: color 0.3s ease;
+    }
+    .foot-links a:hover {
+      color: var(--color-secondary);
+    }
+    .copy{ opacity:.7; font-size:.9rem; margin-top: var(--space-5); }
+    .social-links {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .social-icon:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Utility */
+    .muted{ color: var(--color-muted) }
+    .center{ text-align:center }
+    .stack{ display:flex; gap:.75rem; flex-wrap:wrap }
+    .round{ border-radius: var(--radius-lg) }
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .mt-4 { margin-top: var(--space-4); }
+    .mb-5 { margin-bottom: var(--space-5); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .blog-container {
+        grid-template-columns: 1fr;
+      }
+      .featured-content {
+        grid-template-columns: 1fr;
+      }
+      .featured-image {
+        height: 300px;
+      }
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+      .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    } 
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="texture-marble">
+  <!-- Header / Nav -->
+  <header id="header">
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"></div>
+        <span>Safa Handicrafts</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html" style="color: var(--color-secondary);">Journal</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="shop.html">Shop Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero container">
+    <div>
+      <h1>The Safa Journal</h1>
+      <p>Discover the art of resin crafting, learn traditional techniques, and find inspiration for elevating your space with luxury incense burners.</p>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="container">
+    <!-- Featured Article -->
+    <article class="featured-article">
+      <div class="featured-content">
+        <div class="featured-image">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Artisan working with resin and wood">
+        </div>
+        <div class="featured-text">
+          <div class="article-meta">
+            <span class="article-tag">Resin Crafting</span>
+            <span>March 15, 2024</span>
+            <span>8 min read</span>
+          </div>
+          <h2>The Art of Resin Crafting: Where Tradition Meets Innovation</h2>
+          <p>Discover the meticulous process behind our luxury resin burners. From selecting the perfect wood to mastering the delicate resin pouring technique, learn how centuries-old craftsmanship blends with contemporary design to create functional art pieces that transform spaces.</p>
+          <a href="#" class="read-more">
+            Read Full Story
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="blog-container">
+      <!-- Main Articles -->
+      <main class="articles-grid">
+        <!-- Article 1 -->
+        <article class="article-card">
+          <div class="article-image">
+            <img src="https://images.unsplash.com/photo-1544441897-675efaf7b052?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Bakhoor incense burning">
+          </div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="article-tag">How-To Guide</span>
+              <span>March 10, 2024</span>
+            </div>
+            <h3>How to Use Bakhoor Burners: A Complete Guide to Traditional Incense</h3>
+            <p>Master the ancient art of burning Bakhoor with our comprehensive guide. Learn proper techniques, timing, and placement to fill your space with luxurious Arabian fragrance that lingers for hours.</p>
+            <a href="#" class="read-more">
+              Read More
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="article-card">
+          <div class="article-image">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Luxury home decor with incense burner">
+          </div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="article-tag">Home Décor</span>
+              <span>March 5, 2024</span>
+            </div>
+            <h3>Home Décor Inspirations: Integrating Resin Art into Modern Interiors</h3>
+            <p>Transform your living space with our resin burners. Discover styling tips, placement ideas, and color coordination techniques to create a sanctuary that engages all senses.</p>
+            <a href="#" class="read-more">
+              Read More
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="article-card">
+          <div class="article-image">
+            <img src="https://images.unsplash.com/photo-1581784368650-0a8bae4b5c3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Wood and resin close up">
+          </div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="article-tag">Materials</span>
+              <span>February 28, 2024</span>
+            </div>
+            <h3>Sustainable Craftsmanship: Our Commitment to Eco-Friendly Materials</h3>
+            <p>Learn about our dedication to sustainability. From responsibly sourced hardwoods to non-toxic resins, discover how luxury and environmental consciousness can coexist beautifully.</p>
+            <a href="#" class="read-more">
+              Read More
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="article-card">
+          <div class="article-image">
+            <img src="https://images.unsplash.com/photo-1594736797933-d0d69c3bc2db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Different types of incense">
+          </div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="article-tag">Fragrance Guide</span>
+              <span>February 22, 2024</span>
+            </div>
+            <h3>Oud vs. Bakhoor: Understanding the Differences in Luxury Incense</h3>
+            <p>Explore the distinct characteristics of Oud and Bakhoor. Learn about their origins, scent profiles, and how to choose the right incense for different occasions and moods.</p>
+            <a href="#" class="read-more">
+              Read More
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Categories Widget -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">Categories</h3>
+          <ul class="categories-list">
+            <li>
+              <a href="#">
+                <span>Resin Crafting</span>
+                <span class="category-count">12</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>How-To Guides</span>
+                <span class="category-count">8</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Home Décor</span>
+                <span class="category-count">15</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Fragrance Guide</span>
+                <span class="category-count">6</span>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Sustainability</span>
+                <span class="category-count">5</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Popular Posts -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">Popular Stories</h3>
+          <div class="popular-posts">
+            <article class="popular-post">
+              <div class="popular-image">
+                <img src="https://images.unsplash.com/photo-1544441897-675efaf7b052?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Bakhoor guide">
+              </div>
+              <div class="popular-content">
+                <h4>How to Use Bakhoor Burners</h4>
+                <div class="popular-date">March 10, 2024</div>
+              </div>
+            </article>
+            <article class="popular-post">
+              <div class="popular-image">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Resin crafting">
+              </div>
+              <div class="popular-content">
+                <h4>The Art of Resin Crafting</h4>
+                <div class="popular-date">March 15, 2024</div>
+              </div>
+            </article>
+            <article class="popular-post">
+              <div class="popular-image">
+                <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Home decor">
+              </div>
+              <div class="popular-content">
+                <h4>Home Décor Inspirations</h4>
+                <div class="popular-date">March 5, 2024</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-widget newsletter-widget">
+          <h3 class="widget-title">Join Our Newsletter</h3>
+          <p>Receive exclusive content, styling tips, and early access to new collections.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="logo" style="margin-bottom:.8rem">
+            <div class="logo-badge" aria-hidden="true"></div>
+            <span>Safa Handicrafts</span>
+          </div>
+          <p>Luxury handmade wooden & resin incense burners. Crafted for serenity, designed for modern interiors.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Safa">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Pinterest">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p><strong>Quick Links</strong></p>
+          <div class="foot-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="shop.html">Shop</a>
+            <a href="blog.html">Journal</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p><strong>Support</strong></p>
+          <div class="foot-links">
+            <a href="#">Care Guide</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Wholesale Inquiries</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <p class="copy text-center">© <span id="year"></span> Safa Handicrafts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Newsletter form submission
+    const newsletterForm = document.querySelector('.newsletter-form');
+    newsletterForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value;
+      alert(`Thank you for subscribing with ₹{email}! You'll receive our next journal edition soon.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>

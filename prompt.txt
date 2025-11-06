@@ -1,0 +1,10 @@
+ You are a senior UI UX web developer and I want to create a proper website of the e commerce website.
+Basically i want to create the website for my friend and that website is for handicrafts 
+now I don't know what handicrafts actually are , he send me 1 photo which I have shared you also
+
+he also wrote me the about section of his business
+here it is "We are proud manufactures and exporters of exquisite handmade wooden resin incense burners , crafted to elevate your home decor. Our burners blend traditional artistry with modern design, perfect for bakhoor and oud , bringing serenity and luxury to every space"
+
+so here it is the basic idea of the business
+1. I want to chose the Safa theme of my website , like rich textures type color theme(create a :root of colors which will decide the color pallete and textures.) 
+2. create a basic flow pages 
